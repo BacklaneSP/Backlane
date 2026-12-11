@@ -79,7 +79,7 @@ constexpr int kQueuedConnection = 2;
 // The host creates this before the launcher is started, and waits on it to decide when to begin
 // capturing the game process. The game is created by ACE-BASE.sys, which offers nothing to subscribe
 // to, so capture has to poll; this event is what keeps the poll bounded.
-constexpr wchar_t kArmedEventName[] = L"Local\\Backlane.NteGameHook.Armed";
+constexpr wchar_t kArmedEventName[] = L"Local\\Backlane.GameHook.Armed";
 
 constexpr wchar_t kGameExecutable[] = L"HTGame.exe";
 
