@@ -3367,7 +3367,10 @@ std::filesystem::path LauncherDefaultModsDirectory(const LauncherSnapshot& snaps
     const auto& root = snapshot.game_directory;
     if (root.empty()) return {};
     // The game directory is SilverPalace\Binaries\Win64; its containers sit in SilverPalace\Content\Paks.
-    return root.lexically_normal().parent_path().parent_path() / L"Content" / L"Paks" / L"~mods";
+    // A trailing separator leaves an empty last element that would cost one of the two steps up.
+    auto win64 = root.lexically_normal();
+    if (!win64.has_filename()) win64 = win64.parent_path();
+    return win64.parent_path().parent_path() / L"Content" / L"Paks" / L"~mods";
 }
 
 

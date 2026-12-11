@@ -81,7 +81,7 @@ constexpr int kQueuedConnection = 2;
 // to, so capture has to poll; this event is what keeps the poll bounded.
 constexpr wchar_t kArmedEventName[] = L"Local\\Backlane.GameHook.Armed";
 
-constexpr wchar_t kGameExecutable[] = L"HTGame.exe";
+constexpr wchar_t kGameExecutable[] = L"SilverPalaceClient-Win64-Shipping.exe";
 
 // GameMulClientMgr::GameStatus is the launcher's own view of the client -- uninstalled, checking,
 // downloading, installing, updating, ready. Reading it would let the hook leave a pending update to the

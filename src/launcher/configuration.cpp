@@ -111,6 +111,10 @@ std::optional<GameClient> LauncherInstallClient(const std::filesystem::path& dir
         std::error_code inner;
         for (std::filesystem::directory_iterator file(version->path(), inner);
              !inner && file != std::filesystem::directory_iterator{}; file.increment(inner)) {
+            if (!file->is_regular_file(inner) || inner) {
+                inner.clear();
+                continue;
+            }
             const std::wstring name = Fold(file->path().filename().wstring());
             if (name.starts_with(kLauncherBinaryPrefix) && name.ends_with(L".exe")) {
                 return name.find(L"global") != std::wstring::npos
@@ -223,7 +227,8 @@ bool LooksLikeSilverPalace(const std::wstring_view value) {
     const std::wstring folded = Fold(std::wstring(value));
     return folded.find(L"silverpalace") != std::wstring::npos ||
         folded.find(L"silver palace") != std::wstring::npos ||
-        folded.find(L"\u767d\u94f6\u4e4b\u57ce") != std::wstring::npos;
+        folded.find(L"\u767d\u94f6\u4e4b\u57ce") != std::wstring::npos ||
+        folded.find(L"\u767d\u9280\u4e4b\u57ce") != std::wstring::npos;
 }
 
 void CollectAppPath(
